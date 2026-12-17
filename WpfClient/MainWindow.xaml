@@ -8,7 +8,19 @@
         Title="{DynamicResource AppTitle}" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
     <DockPanel>
-        <TabControl x:Name="tabControl" AutomationProperties.AutomationId="tabControl">
+        <StatusBar DockPanel.Dock="Bottom" AutomationProperties.AutomationId="statusBar">
+            <TextBlock x:Name="txtStatusApp" AutomationProperties.AutomationId="txtStatusApp" Text="{DynamicResource AppTitle}"/>
+            <Separator/>
+            <TextBlock x:Name="txtStatusTab" AutomationProperties.AutomationId="txtStatusTab"/>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="txtStatusDate" AutomationProperties.AutomationId="txtStatusDate" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="txtStatusTime" AutomationProperties.AutomationId="txtStatusTime"/>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+
+        <TabControl x:Name="tabControl" AutomationProperties.AutomationId="tabControl" SelectionChanged="TabControl_SelectionChanged">
             <TabItem x:Name="tabVisitors" Header="{DynamicResource TabVisitors}" AutomationProperties.AutomationId="tabVisitors">
             </TabItem>
             <TabItem x:Name="tabAuthors" Header="{DynamicResource TabAuthors}" AutomationProperties.AutomationId="tabAuthors">
