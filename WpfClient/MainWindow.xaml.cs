@@ -124,4 +124,50 @@ public partial class MainWindow : Window
 
         UpdateStatusTabText();
     }
+
+    private string ActiveEntityKey() => _activeTabKey switch
+    {
+        "TabAuthors" => "EntityAuthor",
+        "TabBooks" => "EntityBook",
+        _ => "EntityVisitor"
+    };
+
+    private void ShowStub(string entityKey)
+    {
+        string entity = Strings.T(entityKey);
+        string message = string.Format(Strings.T("StubMessage"), entity);
+        MessageBox.Show(this, message, Strings.T("StubTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void BtnAdd_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+
+    private void BtnEdit_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+
+    private void BtnDelete_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+
+    private void MenuSave_Click(object sender, RoutedEventArgs e)
+    {
+        _referenceSync.SyncAll();
+        RefreshGrids();
+        MessageBox.Show(this, Strings.T("SavedMessage"), Strings.T("AppTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void MenuOpenVisitors_Click(object sender, RoutedEventArgs e) => tabControl.SelectedItem = tabVisitors;
+
+    private void MenuOpenAuthors_Click(object sender, RoutedEventArgs e) => tabControl.SelectedItem = tabAuthors;
+
+    private void MenuOpenBooks_Click(object sender, RoutedEventArgs e) => tabControl.SelectedItem = tabBooks;
+
+    private void MenuOpenPublishers_Click(object sender, RoutedEventArgs e) => ShowStub("EntityPublishers");
+
+    private void MenuClose_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void MenuAbout_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show(this, Strings.T("AboutMessage"), Strings.T("AppTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void MenuLangSr_Click(object sender, RoutedEventArgs e) => ApplyLanguage("sr");
+
+    private void MenuLangEn_Click(object sender, RoutedEventArgs e) => ApplyLanguage("en");
 }
