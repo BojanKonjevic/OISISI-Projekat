@@ -10,6 +10,9 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
+        Width = SystemParameters.PrimaryScreenWidth * 0.75;
+        Height = SystemParameters.PrimaryScreenHeight * 0.75;
+
         ApplyLanguage("sr");
 
     }

@@ -7,4 +7,14 @@
         mc:Ignorable="d"
         Title="{DynamicResource AppTitle}" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <TabControl x:Name="tabControl" AutomationProperties.AutomationId="tabControl">
+            <TabItem x:Name="tabVisitors" Header="{DynamicResource TabVisitors}" AutomationProperties.AutomationId="tabVisitors">
+            </TabItem>
+            <TabItem x:Name="tabAuthors" Header="{DynamicResource TabAuthors}" AutomationProperties.AutomationId="tabAuthors">
+            </TabItem>
+            <TabItem x:Name="tabBooks" Header="{DynamicResource TabBooks}" AutomationProperties.AutomationId="tabBooks">
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>
