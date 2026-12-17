@@ -56,6 +56,15 @@
                 </DataGrid>
             </TabItem>
             <TabItem x:Name="tabBooks" Header="{DynamicResource TabBooks}" AutomationProperties.AutomationId="tabBooks">
+                <DataGrid x:Name="dgBooks" AutomationProperties.AutomationId="dgBooks" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="bookIsbn" Binding="{Binding Isbn}" Width="*"/>
+                        <DataGridTextColumn x:Name="bookTitle" Binding="{Binding Title}" Width="2*"/>
+                        <DataGridTextColumn x:Name="bookPrice" Binding="{Binding Price, StringFormat=N2}" Width="*"/>
+                        <DataGridTextColumn x:Name="bookYear" Binding="{Binding PublicationYear}" Width="*"/>
+                        <DataGridTextColumn x:Name="bookGenre" Binding="{Binding Genre}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
         </TabControl>
     </DockPanel>

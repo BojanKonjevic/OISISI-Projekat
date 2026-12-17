@@ -53,6 +53,7 @@ public partial class MainWindow : Window
         }).ToList();
 
         dgAuthors.ItemsSource = _authorDao.GetAll();
+        dgBooks.ItemsSource = _bookDao.GetAll();
     }
 
     private string AddressText(int addressId)
@@ -76,6 +77,11 @@ public partial class MainWindow : Window
         authorIdCard.Header = Strings.T("ColIdCard");
         authorDateOfBirth.Header = Strings.T("ColDateOfBirth");
         authorEmail.Header = Strings.T("ColEmail");
+        bookIsbn.Header = Strings.T("ColIsbn");
+        bookTitle.Header = Strings.T("ColTitle");
+        bookPrice.Header = Strings.T("ColPrice");
+        bookYear.Header = Strings.T("ColYear");
+        bookGenre.Header = Strings.T("ColGenre");
         RefreshGrids();
         UpdateStatusTabText();
         UpdateClock();
