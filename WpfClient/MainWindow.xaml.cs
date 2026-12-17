@@ -1,18 +1,32 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using Core.DAO;
+using Core.Models;
+using Core.Services;
+using WpfClient.DTOs;
 using Strings = WpfClient.Localization.Localization;
 
 namespace WpfClient;
 
 public partial class MainWindow : Window
 {
+    private readonly AddressDao _addressDao = new();
+    private readonly AuthorDao _authorDao = new();
+    private readonly BookDao _bookDao = new();
+    private readonly PublisherDao _publisherDao = new();
+    private readonly PurchaseDao _purchaseDao = new();
+    private readonly VisitorDao _visitorDao = new();
+    private readonly ReferenceSyncService _referenceSync;
     private readonly DispatcherTimer _clockTimer = new();
     private string _activeTabKey = "TabVisitors";
 
     public MainWindow()
     {
         InitializeComponent();
+
+        _referenceSync = new ReferenceSyncService(_visitorDao, _purchaseDao, _publisherDao, _authorDao, _bookDao);
+        _referenceSync.SyncAll();
 
         Width = SystemParameters.PrimaryScreenWidth * 0.75;
         Height = SystemParameters.PrimaryScreenHeight * 0.75;
@@ -23,9 +37,39 @@ public partial class MainWindow : Window
         _clockTimer.Tick += (_, _) => UpdateClock();
         _clockTimer.Start();
     }
+
+    private void RefreshGrids()
+    {
+        dgVisitors.ItemsSource = _visitorDao.GetAll().Select(v => new VisitorRow
+        {
+            VisitorId = v.Id,
+            MembershipCardNumber = v.MembershipCardNumber,
+            FirstName = v.FirstName,
+            LastName = v.LastName,
+            AddressText = AddressText(v.AddressId),
+            StatusText = v.Status == MembershipStatus.Vip
+                ? Strings.T("StatusVip")
+                : Strings.T("StatusRegular")
+        }).ToList();
+    }
+
+    private string AddressText(int addressId)
+    {
+        Address? address = _addressDao.GetAll().FirstOrDefault(a => a.Id == addressId);
+        return address is null
+            ? "N/A"
+            : $"{address.Street} {address.Number}, {address.City}, {address.Country}";
+    }
+
     private void ApplyLanguage(string language)
     {
         Strings.SetLanguage(language);
+        visitorMemberCard.Header = Strings.T("ColMemberCard");
+        visitorFirstName.Header = Strings.T("ColFirstName");
+        visitorLastName.Header = Strings.T("ColLastName");
+        visitorAddress.Header = Strings.T("ColAddress");
+        visitorStatus.Header = Strings.T("ColStatus");
+        RefreshGrids();
         UpdateStatusTabText();
         UpdateClock();
     }
