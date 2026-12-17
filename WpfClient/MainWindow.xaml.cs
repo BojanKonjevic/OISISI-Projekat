@@ -51,6 +51,8 @@ public partial class MainWindow : Window
                 ? Strings.T("StatusVip")
                 : Strings.T("StatusRegular")
         }).ToList();
+
+        dgAuthors.ItemsSource = _authorDao.GetAll();
     }
 
     private string AddressText(int addressId)
@@ -69,6 +71,11 @@ public partial class MainWindow : Window
         visitorLastName.Header = Strings.T("ColLastName");
         visitorAddress.Header = Strings.T("ColAddress");
         visitorStatus.Header = Strings.T("ColStatus");
+        authorFirstName.Header = Strings.T("ColFirstName");
+        authorLastName.Header = Strings.T("ColLastName");
+        authorIdCard.Header = Strings.T("ColIdCard");
+        authorDateOfBirth.Header = Strings.T("ColDateOfBirth");
+        authorEmail.Header = Strings.T("ColEmail");
         RefreshGrids();
         UpdateStatusTabText();
         UpdateClock();

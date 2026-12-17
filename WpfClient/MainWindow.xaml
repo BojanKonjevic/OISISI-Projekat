@@ -45,6 +45,15 @@
                 </DataGrid>
             </TabItem>
             <TabItem x:Name="tabAuthors" Header="{DynamicResource TabAuthors}" AutomationProperties.AutomationId="tabAuthors">
+                <DataGrid x:Name="dgAuthors" AutomationProperties.AutomationId="dgAuthors" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="authorFirstName" Binding="{Binding FirstName}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorLastName" Binding="{Binding LastName}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorIdCard" Binding="{Binding IdCardNumber}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorDateOfBirth" Binding="{Binding DateOfBirth, StringFormat=dd.MM.yyyy}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorEmail" Binding="{Binding Email}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
             <TabItem x:Name="tabBooks" Header="{DynamicResource TabBooks}" AutomationProperties.AutomationId="tabBooks">
             </TabItem>
