@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Strings = WpfClient.Localization.Localization;
 
 namespace WpfClient;
 
@@ -9,5 +10,11 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
+        ApplyLanguage("sr");
+
+    }
+    private void ApplyLanguage(string language)
+    {
+        Strings.SetLanguage(language);
     }
 }
