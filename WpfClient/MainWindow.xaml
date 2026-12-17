@@ -83,6 +83,34 @@
             </StatusBarItem>
         </StatusBar>
 
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="8" Height="30" AutomationProperties.AutomationId="toolbar">
+            <Button ToolTip="{DynamicResource MenuNew}" AutomationProperties.AutomationId="btnAdd" Width="94" Margin="0,0,6,0" Click="BtnAdd_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnAdd}"/>
+                </StackPanel>
+            </Button>
+            <Button ToolTip="{DynamicResource MenuEditItem}" AutomationProperties.AutomationId="btnEdit" Width="94" Margin="0,0,6,0" Click="BtnEdit_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnEdit}"/>
+                </StackPanel>
+            </Button>
+            <Button ToolTip="{DynamicResource MenuDeleteItem}" AutomationProperties.AutomationId="btnDelete" Width="94" Margin="0,0,12,0" Click="BtnDelete_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnDelete}"/>
+                </StackPanel>
+            </Button>
+            <Button DockPanel.Dock="Right" ToolTip="{DynamicResource BtnSearch}" AutomationProperties.AutomationId="btnSearch" Width="94" Click="BtnSearch_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnSearch}"/>
+                </StackPanel>
+            </Button>
+            <TextBox DockPanel.Dock="Right" x:Name="txtSearch" AutomationProperties.AutomationId="txtSearch" VerticalContentAlignment="Center" ToolTip="{DynamicResource BtnSearch}" Width="180" Margin="0,0,6,0"/>
+        </DockPanel>
+
         <TabControl x:Name="tabControl" AutomationProperties.AutomationId="tabControl" SelectionChanged="TabControl_SelectionChanged">
             <TabItem x:Name="tabVisitors" Header="{DynamicResource TabVisitors}" AutomationProperties.AutomationId="tabVisitors">
                 <DataGrid x:Name="dgVisitors" AutomationProperties.AutomationId="dgVisitors" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="True" SelectionMode="Single">

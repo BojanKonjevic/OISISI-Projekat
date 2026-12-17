@@ -145,6 +145,8 @@ public partial class MainWindow : Window
 
     private void BtnDelete_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
 
+    private void BtnSearch_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+
     private void MenuSave_Click(object sender, RoutedEventArgs e)
     {
         _referenceSync.SyncAll();
