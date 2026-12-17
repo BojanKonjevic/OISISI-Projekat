@@ -1,0 +1,150 @@
+﻿<Window x:Class="WpfClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfClient"
+        mc:Ignorable="d"
+        Title="{DynamicResource AppTitle}" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="DataGrid">
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="RowHeight" Value="28"/>
+            <Setter Property="ColumnHeaderHeight" Value="30"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#DFE4EA"/>
+            <Setter Property="AlternatingRowBackground" Value="#F5F8FB"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" AutomationProperties.AutomationId="mainMenu">
+            <MenuItem Header="{DynamicResource MenuFile}" AutomationProperties.AutomationId="menuFile">
+                <MenuItem Header="{DynamicResource MenuNew}" AutomationProperties.AutomationId="menuNew" Click="BtnAdd_Click">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/></MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{DynamicResource MenuSave}" AutomationProperties.AutomationId="menuSave" Click="MenuSave_Click">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;"/></MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{DynamicResource MenuOpen}" AutomationProperties.AutomationId="menuOpen">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;"/></MenuItem.Icon>
+                    <MenuItem Header="{DynamicResource TabVisitors}" AutomationProperties.AutomationId="menuOpenVisitors" Click="MenuOpenVisitors_Click">
+                        <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;"/></MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="{DynamicResource TabAuthors}" AutomationProperties.AutomationId="menuOpenAuthors" Click="MenuOpenAuthors_Click">
+                        <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE77B;"/></MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="{DynamicResource TabBooks}" AutomationProperties.AutomationId="menuOpenBooks" Click="MenuOpenBooks_Click">
+                        <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE82D;"/></MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="{DynamicResource EntityPublishers}" AutomationProperties.AutomationId="menuOpenPublishers" Click="MenuOpenPublishers_Click">
+                        <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;"/></MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <MenuItem Header="{DynamicResource MenuClose}" AutomationProperties.AutomationId="menuClose" Click="MenuClose_Click">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;"/></MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource MenuEdit}" AutomationProperties.AutomationId="menuEditRoot">
+                <MenuItem Header="{DynamicResource MenuEditItem}" AutomationProperties.AutomationId="menuEditItem" Click="BtnEdit_Click">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/></MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{DynamicResource MenuDeleteItem}" AutomationProperties.AutomationId="menuDeleteItem" Click="BtnDelete_Click">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;"/></MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource MenuHelp}" AutomationProperties.AutomationId="menuHelp">
+                <MenuItem Header="{DynamicResource MenuAbout}" AutomationProperties.AutomationId="menuAbout" Click="MenuAbout_Click">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;"/></MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{DynamicResource MenuLanguage}" AutomationProperties.AutomationId="menuLanguage">
+                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;"/></MenuItem.Icon>
+                    <MenuItem Header="Srpski" AutomationProperties.AutomationId="menuLangSr" Click="MenuLangSr_Click">
+                        <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;"/></MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="English" AutomationProperties.AutomationId="menuLangEn" Click="MenuLangEn_Click">
+                        <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;"/></MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+
+        <StatusBar DockPanel.Dock="Bottom" AutomationProperties.AutomationId="statusBar">
+            <TextBlock x:Name="txtStatusApp" AutomationProperties.AutomationId="txtStatusApp" Text="{DynamicResource AppTitle}"/>
+            <Separator/>
+            <TextBlock x:Name="txtStatusTab" AutomationProperties.AutomationId="txtStatusTab"/>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="txtStatusDate" AutomationProperties.AutomationId="txtStatusDate" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="txtStatusTime" AutomationProperties.AutomationId="txtStatusTime"/>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="8" Height="30" AutomationProperties.AutomationId="toolbar">
+            <Button ToolTip="{DynamicResource MenuNew}" AutomationProperties.AutomationId="btnAdd" Width="94" Margin="0,0,6,0" Click="BtnAdd_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnAdd}"/>
+                </StackPanel>
+            </Button>
+            <Button ToolTip="{DynamicResource MenuEditItem}" AutomationProperties.AutomationId="btnEdit" Width="94" Margin="0,0,6,0" Click="BtnEdit_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnEdit}"/>
+                </StackPanel>
+            </Button>
+            <Button ToolTip="{DynamicResource MenuDeleteItem}" AutomationProperties.AutomationId="btnDelete" Width="94" Margin="0,0,12,0" Click="BtnDelete_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnDelete}"/>
+                </StackPanel>
+            </Button>
+            <Button DockPanel.Dock="Right" ToolTip="{DynamicResource BtnSearch}" AutomationProperties.AutomationId="btnSearch" Width="94" Click="BtnSearch_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource BtnSearch}"/>
+                </StackPanel>
+            </Button>
+            <TextBox DockPanel.Dock="Right" x:Name="txtSearch" AutomationProperties.AutomationId="txtSearch" VerticalContentAlignment="Center" ToolTip="{DynamicResource BtnSearch}" Width="180" Margin="0,0,6,0"/>
+        </DockPanel>
+
+        <TabControl x:Name="tabControl" AutomationProperties.AutomationId="tabControl" SelectionChanged="TabControl_SelectionChanged">
+            <TabItem x:Name="tabVisitors" Header="{DynamicResource TabVisitors}" AutomationProperties.AutomationId="tabVisitors">
+                <DataGrid x:Name="dgVisitors" AutomationProperties.AutomationId="dgVisitors" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="visitorMemberCard" Binding="{Binding MembershipCardNumber}" Width="1.3*"/>
+                        <DataGridTextColumn x:Name="visitorFirstName" Binding="{Binding FirstName}" Width="*"/>
+                        <DataGridTextColumn x:Name="visitorLastName" Binding="{Binding LastName}" Width="*"/>
+                        <DataGridTextColumn x:Name="visitorAddress" Binding="{Binding AddressText}" Width="2*"/>
+                        <DataGridTextColumn x:Name="visitorStatus" Binding="{Binding StatusText}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem x:Name="tabAuthors" Header="{DynamicResource TabAuthors}" AutomationProperties.AutomationId="tabAuthors">
+                <DataGrid x:Name="dgAuthors" AutomationProperties.AutomationId="dgAuthors" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="authorFirstName" Binding="{Binding FirstName}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorLastName" Binding="{Binding LastName}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorIdCard" Binding="{Binding IdCardNumber}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorDateOfBirth" Binding="{Binding DateOfBirth, StringFormat=dd.MM.yyyy}" Width="*"/>
+                        <DataGridTextColumn x:Name="authorEmail" Binding="{Binding Email}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem x:Name="tabBooks" Header="{DynamicResource TabBooks}" AutomationProperties.AutomationId="tabBooks">
+                <DataGrid x:Name="dgBooks" AutomationProperties.AutomationId="dgBooks" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="bookIsbn" Binding="{Binding Isbn}" Width="*"/>
+                        <DataGridTextColumn x:Name="bookTitle" Binding="{Binding Title}" Width="2*"/>
+                        <DataGridTextColumn x:Name="bookPrice" Binding="{Binding Price, StringFormat=N2}" Width="*"/>
+                        <DataGridTextColumn x:Name="bookYear" Binding="{Binding PublicationYear}" Width="*"/>
+                        <DataGridTextColumn x:Name="bookGenre" Binding="{Binding Genre}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
