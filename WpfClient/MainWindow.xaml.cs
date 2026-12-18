@@ -178,7 +178,7 @@ public partial class MainWindow : Window
             var dialog = new AddAuthorWindow(_authorDao.GetAll(), author, address, _bookDao.GetAll()) { Owner = this };
             if (dialog.ShowDialog() != true) return;
 
-            SaveAuthorAddress(author, address, dialog.Address);
+            author.AddressId = SaveAddress(address, dialog.Address);
             _authorDao.Update(author);
         }
         else if (tabControl.SelectedItem == tabBooks && dgBooks.SelectedItem is Book book)
@@ -189,9 +189,18 @@ public partial class MainWindow : Window
             _bookDao.Update(book);
             _referenceSync.SyncAll();
         }
-        else if (tabControl.SelectedItem == tabVisitors)
+        else if (tabControl.SelectedItem == tabVisitors && dgVisitors.SelectedItem is VisitorRow row)
         {
-            ShowStub(ActiveEntityKey());
+            var visitors = _visitorDao.GetAll();
+            Visitor visitor = visitors.First(v => v.Id == row.VisitorId);
+            Address? address = _addressDao.GetAll().Find(a => a.Id == visitor.AddressId);
+            var dialog = new AddVisitorWindow(visitors, visitor, address, _bookDao.GetAll()) { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+
+            visitor.AddressId = SaveAddress(address, dialog.Address);
+            _visitorDao.Update(visitor);
+            RefreshGrids();
+            dgVisitors.SelectedItem = dgVisitors.Items.Cast<VisitorRow>().First(v => v.VisitorId == visitor.Id);
             return;
         }
         else
@@ -204,21 +213,23 @@ public partial class MainWindow : Window
         dgBooks.Items.Refresh();
     }
 
-    private void SaveAuthorAddress(Author author, Address? original, Address edited)
+    private int SaveAddress(Address? original, Address edited)
     {
-        if (original != null && original.Street == edited.Street && original.Number == edited.Number
-            && original.City == edited.City && original.Country == edited.Country)
-            return;
+        if (original == null)
+            return _addressDao.Add(edited).Id;
 
-        if (original == null || _visitorDao.GetAll().Any(v => v.AddressId == original.Id)
-            || _authorDao.GetAll().Any(a => a.Id != author.Id && a.AddressId == original.Id))
-        {
-            author.AddressId = _addressDao.Add(edited).Id;
-            return;
-        }
+        if (original.Street == edited.Street && original.Number == edited.Number
+            && original.City == edited.City && original.Country == edited.Country)
+            return original.Id;
+
+        int users = _visitorDao.GetAll().Count(v => v.AddressId == original.Id)
+            + _authorDao.GetAll().Count(a => a.AddressId == original.Id);
+        if (users > 1)
+            return _addressDao.Add(edited).Id;
 
         edited.Id = original.Id;
         _addressDao.Update(edited);
+        return edited.Id;
     }
 
     private void BtnDelete_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
