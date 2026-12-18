@@ -1,10 +1,11 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using Core.DAO;
 using Core.Models;
 using Core.Services;
 using WpfClient.DTOs;
+using WpfClient.Views;
 using Strings = WpfClient.Localization.Localization;
 
 namespace WpfClient;
@@ -139,7 +140,32 @@ public partial class MainWindow : Window
         MessageBox.Show(this, message, Strings.T("StubTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
-    private void BtnAdd_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+    private void BtnAdd_Click(object sender, System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        if (tabControl.SelectedItem == tabAuthors)
+        {
+            var dialog = new AddAuthorWindow(_authorDao.GetAll()) { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+
+            dialog.Author.AddressId = _addressDao.Add(dialog.Address).Id;
+            _authorDao.Add(dialog.Author);
+        }
+        else if (tabControl.SelectedItem == tabBooks)
+        {
+            var dialog = new AddBookWindow(_bookDao.GetAll(), _publisherDao.GetAll()) { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+
+            _bookDao.Add(dialog.Book);
+            _referenceSync.SyncAll();
+        }
+        else
+        {
+            ShowStub(ActiveEntityKey());
+            return;
+        }
+
+        RefreshGrids();
+    }
 
     private void BtnEdit_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
 
