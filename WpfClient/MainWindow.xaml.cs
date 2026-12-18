@@ -170,7 +170,56 @@ public partial class MainWindow : Window
         RefreshGrids();
     }
 
-    private void BtnEdit_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+    private void BtnEdit_Click(object sender, System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        if (tabControl.SelectedItem == tabAuthors && dgAuthors.SelectedItem is Author author)
+        {
+            Address? address = _addressDao.GetAll().Find(a => a.Id == author.AddressId);
+            var dialog = new AddAuthorWindow(_authorDao.GetAll(), author, address, _bookDao.GetAll()) { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+
+            SaveAuthorAddress(author, address, dialog.Address);
+            _authorDao.Update(author);
+        }
+        else if (tabControl.SelectedItem == tabBooks && dgBooks.SelectedItem is Book book)
+        {
+            var dialog = new AddBookWindow(_bookDao.GetAll(), _publisherDao.GetAll(), book, _authorDao.GetAll()) { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+
+            _bookDao.Update(book);
+            _referenceSync.SyncAll();
+        }
+        else if (tabControl.SelectedItem == tabVisitors)
+        {
+            ShowStub(ActiveEntityKey());
+            return;
+        }
+        else
+        {
+            MessageBox.Show(this, Strings.T("SelectRow"), Strings.T("MenuEditItem"));
+            return;
+        }
+
+        dgAuthors.Items.Refresh();
+        dgBooks.Items.Refresh();
+    }
+
+    private void SaveAuthorAddress(Author author, Address? original, Address edited)
+    {
+        if (original != null && original.Street == edited.Street && original.Number == edited.Number
+            && original.City == edited.City && original.Country == edited.Country)
+            return;
+
+        if (original == null || _visitorDao.GetAll().Any(v => v.AddressId == original.Id)
+            || _authorDao.GetAll().Any(a => a.Id != author.Id && a.AddressId == original.Id))
+        {
+            author.AddressId = _addressDao.Add(edited).Id;
+            return;
+        }
+
+        edited.Id = original.Id;
+        _addressDao.Update(edited);
+    }
 
     private void BtnDelete_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
 

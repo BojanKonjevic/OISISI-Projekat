@@ -2,6 +2,7 @@ using System.Net.Mail;
 using System.Text.RegularExpressions;
 using System.Windows;
 using Core.Models;
+using Strings = WpfClient.Localization.Localization;
 
 namespace WpfClient.Views;
 
@@ -18,6 +19,28 @@ public partial class AddAuthorWindow : Window
         inputDateOfBirth.DisplayDateEnd = DateTime.Today;
     }
 
+    public AddAuthorWindow(List<Author> authors, Author author, Address? address, List<Book> books)
+        : this(authors)
+    {
+        Author = author;
+        Title = Strings.T("EditAuthor");
+        inputFirstName.Text = author.FirstName;
+        inputLastName.Text = author.LastName;
+        inputDateOfBirth.SelectedDate = author.DateOfBirth.ToDateTime(TimeOnly.MinValue);
+        inputStreet.Text = address?.Street ?? "";
+        inputNumber.Text = address?.Number ?? "";
+        inputCity.Text = address?.City ?? "";
+        inputCountry.Text = address?.Country ?? "";
+        inputPhone.Text = author.Phone;
+        inputEmail.Text = author.Email;
+        inputIdCard.Text = author.IdCardNumber;
+        inputExperience.Text = author.YearsOfExperience.ToString();
+        related.ItemsSource = books.Where(b => author.BookIds.Contains(b.Id)).Select(b => b.Title);
+        editTabs.Visibility = Visibility.Visible;
+        layout.Children.Remove(form);
+        information.Content = form;
+    }
+
     private void Validate(object sender, RoutedEventArgs e)
     {
         if (confirm is null) return;
@@ -32,7 +55,7 @@ public partial class AddAuthorWindow : Window
             && years <= DateTime.Today.Year - birth.Year
             && Regex.IsMatch(inputPhone.Text.Trim(), @"^\+?[0-9][0-9 /()-]*[0-9]$")
             && MailAddress.TryCreate(email, out var mail) && mail.Address == email && mail.Host.Contains('.')
-            && !_authors.Any(a => a.IdCardNumber.Equals(card, StringComparison.OrdinalIgnoreCase));
+            && !_authors.Any(a => a.Id != Author.Id && a.IdCardNumber.Equals(card, StringComparison.OrdinalIgnoreCase));
     }
 
     private void Confirm_Click(object sender, RoutedEventArgs e)
