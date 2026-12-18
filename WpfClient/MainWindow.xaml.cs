@@ -160,8 +160,11 @@ public partial class MainWindow : Window
         }
         else
         {
-            ShowStub(ActiveEntityKey());
-            return;
+            var dialog = new AddVisitorWindow(_visitorDao.GetAll()) { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+
+            dialog.Visitor.AddressId = _addressDao.Add(dialog.Address).Id;
+            _visitorDao.Add(dialog.Visitor);
         }
 
         RefreshGrids();

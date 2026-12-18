@@ -1,0 +1,43 @@
+<Window x:Class="WpfClient.Views.AddVisitorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource AddVisitor}" Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <UniformGrid Columns="2">
+            <TextBlock Text="{DynamicResource ColFirstName}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputFirstName" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource ColLastName}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputLastName" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource ColDateOfBirth}" VerticalAlignment="Center"/>
+            <DatePicker SelectedDateChanged="Validate" x:Name="inputDateOfBirth" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource Street}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputStreet" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource Number}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputNumber" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource City}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputCity" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource Country}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputCountry" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource Phone}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputPhone" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource ColEmail}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputEmail" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource ColMemberCard}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputMemberCard" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource MembershipYear}" VerticalAlignment="Center"/>
+            <TextBox TextChanged="Validate" x:Name="inputMembershipYear" Margin="0,4" MinHeight="25"/>
+            <TextBlock Text="{DynamicResource ColStatus}" VerticalAlignment="Center"/>
+            <ComboBox x:Name="inputStatus" SelectedIndex="0" Margin="0,4" MinHeight="25">
+                <ComboBoxItem Content="{DynamicResource StatusRegular}"/>
+                <ComboBoxItem Content="{DynamicResource StatusVip}"/>
+            </ComboBox>
+        </UniformGrid>
+        <TextBlock x:Name="error" Foreground="DarkRed" TextWrapping="Wrap" MinHeight="20" Margin="0,6,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="confirm" Content="{DynamicResource Confirm}" Width="95" Height="30"
+                    IsDefault="True" IsEnabled="False" Click="Confirm_Click"/>
+            <Button Content="{DynamicResource Cancel}" Width="95" Margin="10,0,0,0" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
