@@ -7,6 +7,9 @@
         mc:Ignorable="d"
         Title="{DynamicResource AppTitle}" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.New" Executed="BtnAdd_Click"/>
+    </Window.CommandBindings>
     <Window.Resources>
         <Style TargetType="DataGrid">
             <Setter Property="HeadersVisibility" Value="Column"/>
@@ -22,7 +25,7 @@
     <DockPanel>
         <Menu DockPanel.Dock="Top" AutomationProperties.AutomationId="mainMenu">
             <MenuItem Header="{DynamicResource MenuFile}" AutomationProperties.AutomationId="menuFile">
-                <MenuItem Header="{DynamicResource MenuNew}" AutomationProperties.AutomationId="menuNew" Click="BtnAdd_Click">
+                <MenuItem Header="{DynamicResource MenuNew}" AutomationProperties.AutomationId="menuNew" Command="ApplicationCommands.New">
                     <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/></MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="{DynamicResource MenuSave}" AutomationProperties.AutomationId="menuSave" Click="MenuSave_Click">
@@ -84,7 +87,7 @@
         </StatusBar>
 
         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="8" Height="30" AutomationProperties.AutomationId="toolbar">
-            <Button ToolTip="{DynamicResource MenuNew}" AutomationProperties.AutomationId="btnAdd" Width="94" Margin="0,0,6,0" Click="BtnAdd_Click">
+            <Button ToolTip="{DynamicResource MenuNew}" AutomationProperties.AutomationId="btnAdd" Width="94" Margin="0,0,6,0" Command="ApplicationCommands.New">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBlock Text="{DynamicResource BtnAdd}"/>
