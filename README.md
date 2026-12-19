@@ -10,7 +10,7 @@ Informacioni sistem uprave sajma knjiga. C#, MVC.
 | `ConsoleClient` | Konzolni interfejs: `Controllers`, `Program.cs`.         |
 | `WpfClient`     | WPF interfejs (drugi domaci): `Views`, `MainWindow`.     |
 
-Obim: domaci 1, funkcionalnosti 8.1-8.4 (model, serijalizacija, CRUD i prikaz u konzoli).
+Obim: domaci 2
 
 ## Pokretanje
 
