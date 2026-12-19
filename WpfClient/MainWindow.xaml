@@ -9,10 +9,12 @@
         WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
         <KeyBinding Key="E" Modifiers="Control" Command="ApplicationCommands.Properties"/>
+        <KeyBinding Key="D" Modifiers="Control" Command="ApplicationCommands.Delete"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Properties" Executed="BtnEdit_Click"/>
         <CommandBinding Command="ApplicationCommands.New" Executed="BtnAdd_Click"/>
+        <CommandBinding Command="ApplicationCommands.Delete" Executed="BtnDelete_Click"/>
     </Window.CommandBindings>
     <Window.Resources>
         <Style TargetType="DataGrid">
@@ -58,7 +60,7 @@
                 <MenuItem Header="{DynamicResource MenuEditItem}" AutomationProperties.AutomationId="menuEditItem" InputGestureText="Ctrl+E" Command="ApplicationCommands.Properties">
                     <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/></MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{DynamicResource MenuDeleteItem}" AutomationProperties.AutomationId="menuDeleteItem" Click="BtnDelete_Click">
+                <MenuItem Header="{DynamicResource MenuDeleteItem}" AutomationProperties.AutomationId="menuDeleteItem" InputGestureText="Ctrl+D" Command="ApplicationCommands.Delete">
                     <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;"/></MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
@@ -103,7 +105,7 @@
                     <TextBlock Text="{DynamicResource BtnEdit}"/>
                 </StackPanel>
             </Button>
-            <Button ToolTip="{DynamicResource MenuDeleteItem}" AutomationProperties.AutomationId="btnDelete" Width="94" Margin="0,0,12,0" Click="BtnDelete_Click">
+            <Button ToolTip="{DynamicResource MenuDeleteItem}" AutomationProperties.AutomationId="btnDelete" Width="94" Margin="0,0,12,0" Command="ApplicationCommands.Delete">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBlock Text="{DynamicResource BtnDelete}"/>
