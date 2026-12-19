@@ -313,7 +313,11 @@ public partial class MainWindow : Window
 
     private void MenuOpenBooks_Click(object sender, RoutedEventArgs e) => tabControl.SelectedItem = tabBooks;
 
-    private void MenuOpenPublishers_Click(object sender, RoutedEventArgs e) => ShowStub("EntityPublishers");
+    private void MenuOpenPublishers_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new PublishersWindow(_publisherDao.GetAll(), _authorDao.GetAll()) { Owner = this };
+        dialog.ShowDialog();
+    }
 
     private void MenuClose_Click(object sender, RoutedEventArgs e) => Close();
 
