@@ -45,17 +45,37 @@ public partial class AddAuthorWindow : Window
     {
         if (confirm is null) return;
 
+        string? message = ValidationError();
+        error.Text = message ?? string.Empty;
+        confirm.IsEnabled = message is null;
+    }
+
+    private string? ValidationError()
+    {
+        var fields = new[] { inputFirstName, inputLastName, inputStreet, inputNumber,
+            inputCity, inputCountry, inputPhone, inputEmail, inputIdCard, inputExperience };
+        if (fields.Any(field => string.IsNullOrWhiteSpace(field.Text) || field.Text.Contains('|')))
+            return Strings.T("RequiredFields");
+
+        if (inputDateOfBirth.SelectedDate is not DateTime birth || birth > DateTime.Today)
+            return Strings.T("InvalidBirth");
+
+        if (!Regex.IsMatch(inputPhone.Text.Trim(), @"^\+?[0-9][0-9 /()-]*[0-9]$"))
+            return Strings.T("InvalidPhone");
+
         string email = inputEmail.Text.Trim();
+        if (!MailAddress.TryCreate(email, out var mail) || mail.Address != email || !mail.Host.Contains('.'))
+            return Strings.T("InvalidEmail");
+
         string card = inputIdCard.Text.Trim();
-        confirm.IsEnabled = new[] { inputFirstName, inputLastName, inputStreet, inputNumber,
-                inputCity, inputCountry, inputIdCard, inputEmail }
-            .All(field => !string.IsNullOrWhiteSpace(field.Text) && !field.Text.Contains('|'))
-            && inputDateOfBirth.SelectedDate is DateTime birth && birth <= DateTime.Today
-            && int.TryParse(inputExperience.Text, out int years) && years >= 0
-            && years <= DateTime.Today.Year - birth.Year
-            && Regex.IsMatch(inputPhone.Text.Trim(), @"^\+?[0-9][0-9 /()-]*[0-9]$")
-            && MailAddress.TryCreate(email, out var mail) && mail.Address == email && mail.Host.Contains('.')
-            && !_authors.Any(a => a.Id != Author.Id && a.IdCardNumber.Equals(card, StringComparison.OrdinalIgnoreCase));
+        if (_authors.Any(a => a.Id != Author.Id && a.IdCardNumber.Equals(card, StringComparison.OrdinalIgnoreCase)))
+            return Strings.T("DuplicateId");
+
+        int maxYears = DateTime.Today.Year - birth.Year;
+        if (!int.TryParse(inputExperience.Text, out int years) || years < 0 || years > maxYears)
+            return string.Format(Strings.T("InvalidExperience"), maxYears);
+
+        return null;
     }
 
     private void Confirm_Click(object sender, RoutedEventArgs e)

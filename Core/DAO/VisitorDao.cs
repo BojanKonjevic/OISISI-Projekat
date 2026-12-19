@@ -48,5 +48,7 @@ public class VisitorDao
         return visitor;
     }
 
+    internal void SaveAll() => _storage.Save(_visitors);
+
     public List<Visitor> GetAll() => _visitors;
 }

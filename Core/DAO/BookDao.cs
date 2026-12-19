@@ -48,5 +48,7 @@ public class BookDao
         return book;
     }
 
+    internal void SaveAll() => _storage.Save(_books);
+
     public List<Book> GetAll() => _books;
 }

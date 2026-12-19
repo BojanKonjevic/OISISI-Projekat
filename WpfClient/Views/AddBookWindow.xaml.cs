@@ -16,6 +16,7 @@ public partial class AddBookWindow : Window
         _books = books;
         InitializeComponent();
         inputPublisher.ItemsSource = publishers;
+        if (publishers.Count == 0) error.Text = Strings.T("NoPublishers");
     }
 
     public AddBookWindow(List<Book> books, List<Publisher> publishers, Book book, List<Author> authors)
@@ -41,16 +42,42 @@ public partial class AddBookWindow : Window
     {
         if (confirm is null) return;
 
+        string? message = ValidationError();
+        error.Text = message ?? string.Empty;
+        confirm.IsEnabled = message is null;
+    }
+
+    private string? ValidationError()
+    {
+        if (inputPublisher.Items.Count == 0)
+            return Strings.T("NoPublishers");
+
+        var fields = new[] { inputIsbn, inputTitle, inputGenre, inputYear, inputPrice, inputPages };
+        if (fields.Any(field => string.IsNullOrWhiteSpace(field.Text) || field.Text.Contains('|')))
+            return Strings.T("RequiredFields");
+
         string isbn = inputIsbn.Text.Trim();
-        confirm.IsEnabled = Regex.IsMatch(isbn, @"^[0-9]+(-[0-9]+)*[Xx]?$")
-            && !_books.Any(b => b.Id != Book.Id && b.Isbn.Replace("-", "").Equals(isbn.Replace("-", ""), StringComparison.OrdinalIgnoreCase))
-            && !string.IsNullOrWhiteSpace(inputTitle.Text) && !inputTitle.Text.Contains('|')
-            && !string.IsNullOrWhiteSpace(inputGenre.Text) && !inputGenre.Text.Contains('|')
-            && int.TryParse(inputYear.Text, out int year) && year > 0 && year <= DateTime.Today.Year
-            && int.TryParse(inputPages.Text, out int pages) && pages > 0
-            && decimal.TryParse(inputPrice.Text.Replace(',', '.'), NumberStyles.AllowDecimalPoint,
-                CultureInfo.InvariantCulture, out decimal price) && price > 0
-            && inputPublisher.SelectedItem is Publisher;
+        if (!Regex.IsMatch(isbn, @"^[0-9]+(-[0-9]+)*[Xx]?$"))
+            return Strings.T("InvalidIsbn");
+
+        string digits = isbn.Replace("-", "");
+        if (_books.Any(b => b.Id != Book.Id && b.Isbn.Replace("-", "").Equals(digits, StringComparison.OrdinalIgnoreCase)))
+            return Strings.T("DuplicateIsbn");
+
+        if (!int.TryParse(inputYear.Text, out int year) || year < 1 || year > DateTime.Today.Year)
+            return string.Format(Strings.T("InvalidPublication"), DateTime.Today.Year);
+
+        if (!decimal.TryParse(inputPrice.Text.Replace(',', '.'), NumberStyles.AllowDecimalPoint,
+            CultureInfo.InvariantCulture, out decimal price) || price <= 0)
+            return Strings.T("InvalidPrice");
+
+        if (!int.TryParse(inputPages.Text, out int pages) || pages <= 0)
+            return Strings.T("InvalidPages");
+
+        if (inputPublisher.SelectedItem is not Publisher)
+            return Strings.T("ChoosePublisher");
+
+        return null;
     }
 
     private void Confirm_Click(object sender, RoutedEventArgs e)

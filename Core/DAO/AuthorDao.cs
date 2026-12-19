@@ -48,5 +48,7 @@ public class AuthorDao
         return author;
     }
 
+    internal void SaveAll() => _storage.Save(_authors);
+
     public List<Author> GetAll() => _authors;
 }

@@ -48,5 +48,7 @@ public class PublisherDao
         return publisher;
     }
 
+    internal void SaveAll() => _storage.Save(_publishers);
+
     public List<Publisher> GetAll() => _publishers;
 }

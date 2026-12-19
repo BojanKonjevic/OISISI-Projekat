@@ -53,8 +53,8 @@ public partial class MainWindow : Window
                 : Strings.T("StatusRegular")
         }).ToList();
 
-        dgAuthors.ItemsSource = _authorDao.GetAll();
-        dgBooks.ItemsSource = _bookDao.GetAll();
+        dgAuthors.ItemsSource = _authorDao.GetAll().ToList();
+        dgBooks.ItemsSource = _bookDao.GetAll().ToList();
     }
 
     private string AddressText(int addressId)
@@ -149,6 +149,9 @@ public partial class MainWindow : Window
 
             dialog.Author.AddressId = _addressDao.Add(dialog.Address).Id;
             _authorDao.Add(dialog.Author);
+            RefreshGrids();
+            dgAuthors.SelectedItem = dialog.Author;
+            dgAuthors.ScrollIntoView(dialog.Author);
         }
         else if (tabControl.SelectedItem == tabBooks)
         {
@@ -157,6 +160,9 @@ public partial class MainWindow : Window
 
             _bookDao.Add(dialog.Book);
             _referenceSync.SyncAll();
+            RefreshGrids();
+            dgBooks.SelectedItem = dialog.Book;
+            dgBooks.ScrollIntoView(dialog.Book);
         }
         else
         {
@@ -165,9 +171,8 @@ public partial class MainWindow : Window
 
             dialog.Visitor.AddressId = _addressDao.Add(dialog.Address).Id;
             _visitorDao.Add(dialog.Visitor);
+            RefreshGrids();
         }
-
-        RefreshGrids();
     }
 
     private void BtnEdit_Click(object sender, System.Windows.Input.ExecutedRoutedEventArgs e)
