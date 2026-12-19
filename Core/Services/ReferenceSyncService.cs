@@ -23,10 +23,10 @@ public class ReferenceSyncService
     public void SyncAll()
     {
         List<Purchase> purchases = _purchaseDao.GetAll().ToList();
-        List<Visitor> visitors = _visitorDao.GetAll().ToList();
-        List<Book> books = _bookDao.GetAll().ToList();
-        List<Author> authors = _authorDao.GetAll().ToList();
-        List<Publisher> publishers = _publisherDao.GetAll().ToList();
+        List<Visitor> visitors = _visitorDao.GetAll();
+        List<Book> books = _bookDao.GetAll();
+        List<Author> authors = _authorDao.GetAll();
+        List<Publisher> publishers = _publisherDao.GetAll();
 
         foreach (Visitor visitor in visitors)
         {
@@ -34,8 +34,8 @@ public class ReferenceSyncService
             visitor.PurchaseIds = visitorPurchases.Select(p => p.Id).ToList();
             visitor.AverageRating = visitorPurchases.Count == 0 ? 0 : visitorPurchases.Average(p => p.Rating);
             visitor.WishlistBookIds = visitor.WishlistBookIds.Where(id => books.Any(b => b.Id == id)).ToList();
-            _visitorDao.Update(visitor);
         }
+        _visitorDao.SaveAll();
 
         foreach (Book book in books)
         {
@@ -52,8 +52,8 @@ public class ReferenceSyncService
                 .Where(v => v.WishlistBookIds.Contains(book.Id))
                 .Select(v => v.Id)
                 .ToList();
-            _bookDao.Update(book);
         }
+        _bookDao.SaveAll();
 
         foreach (Author author in authors)
         {
@@ -61,8 +61,8 @@ public class ReferenceSyncService
                 .Where(b => b.AuthorIds.Contains(author.Id))
                 .Select(b => b.Id)
                 .ToList();
-            _authorDao.Update(author);
         }
+        _authorDao.SaveAll();
 
         foreach (Publisher publisher in publishers)
         {
@@ -77,7 +77,7 @@ public class ReferenceSyncService
                 .SelectMany(b => b.AuthorIds)
                 .Distinct()
                 .ToList();
-            _publisherDao.Update(publisher);
         }
+        _publisherDao.SaveAll();
     }
 }
