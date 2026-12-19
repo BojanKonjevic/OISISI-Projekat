@@ -266,10 +266,16 @@ public partial class MainWindow : Window
             if (!ConfirmDelete("DeleteBook", book.Title)) return;
             _bookDao.Remove(book.Id);
         }
-        else if (tabControl.SelectedItem == tabVisitors)
+        else if (tabControl.SelectedItem == tabVisitors && dgVisitors.SelectedItem is VisitorRow visitor)
         {
-            ShowStub(ActiveEntityKey());
-            return;
+            if (_purchaseDao.GetAll().Any(p => p.VisitorId == visitor.VisitorId))
+            {
+                MessageBox.Show(this, Strings.T("VisitorWithPurchases"), title);
+                return;
+            }
+
+            if (!ConfirmDelete("DeleteVisitor", $"{visitor.FirstName} {visitor.LastName}")) return;
+            _visitorDao.Remove(visitor.VisitorId);
         }
         else
         {
