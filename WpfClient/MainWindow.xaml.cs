@@ -232,7 +232,60 @@ public partial class MainWindow : Window
         return edited.Id;
     }
 
-    private void BtnDelete_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+    private void BtnDelete_Click(object sender, System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        string title = Strings.T("MenuDeleteItem");
+        if (tabControl.SelectedItem == tabAuthors && dgAuthors.SelectedItem is Author author)
+        {
+            Book? bookByAuthor = _bookDao.GetAll().Find(b => b.AuthorIds.Contains(author.Id)
+                && b.AuthorIds.Distinct().Count() == 1);
+            if (bookByAuthor != null)
+            {
+                MessageBox.Show(this, string.Format(Strings.T("OnlyAuthor"), bookByAuthor.Title), title);
+                return;
+            }
+
+            Publisher? publisher = _publisherDao.GetAll().Find(p => p.HeadAuthorId == author.Id);
+            if (publisher != null)
+            {
+                MessageBox.Show(this, string.Format(Strings.T("PublisherHead"), publisher.Name), title);
+                return;
+            }
+
+            if (!ConfirmDelete("DeleteAuthor", $"{author.FirstName} {author.LastName}")) return;
+            _authorDao.Remove(author.Id);
+        }
+        else if (tabControl.SelectedItem == tabBooks && dgBooks.SelectedItem is Book book)
+        {
+            if (_purchaseDao.GetAll().Any(p => p.BookId == book.Id))
+            {
+                MessageBox.Show(this, Strings.T("PurchasedBook"), title);
+                return;
+            }
+
+            if (!ConfirmDelete("DeleteBook", book.Title)) return;
+            _bookDao.Remove(book.Id);
+        }
+        else if (tabControl.SelectedItem == tabVisitors)
+        {
+            ShowStub(ActiveEntityKey());
+            return;
+        }
+        else
+        {
+            MessageBox.Show(this, Strings.T("SelectRow"), title);
+            return;
+        }
+
+        _referenceSync.SyncAll();
+        RefreshGrids();
+    }
+
+    private bool ConfirmDelete(string key, string name)
+    {
+        return MessageBox.Show(this, string.Format(Strings.T(key), name), Strings.T("MenuDeleteItem"),
+            MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
+    }
 
     private void BtnSearch_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
 
