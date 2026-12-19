@@ -10,11 +10,13 @@
     <Window.InputBindings>
         <KeyBinding Key="E" Modifiers="Control" Command="ApplicationCommands.Properties"/>
         <KeyBinding Key="D" Modifiers="Control" Command="ApplicationCommands.Delete"/>
+        <KeyBinding Key="F" Modifiers="Control" Command="ApplicationCommands.Find"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Properties" Executed="BtnEdit_Click"/>
         <CommandBinding Command="ApplicationCommands.New" Executed="BtnAdd_Click"/>
         <CommandBinding Command="ApplicationCommands.Delete" Executed="BtnDelete_Click"/>
+        <CommandBinding Command="ApplicationCommands.Find" Executed="BtnSearch_Click"/>
     </Window.CommandBindings>
     <Window.Resources>
         <Style TargetType="DataGrid">
@@ -111,13 +113,17 @@
                     <TextBlock Text="{DynamicResource BtnDelete}"/>
                 </StackPanel>
             </Button>
-            <Button DockPanel.Dock="Right" ToolTip="{DynamicResource BtnSearch}" AutomationProperties.AutomationId="btnSearch" Width="94" Click="BtnSearch_Click">
+            <Button DockPanel.Dock="Right" ToolTip="{DynamicResource BtnSearch}" AutomationProperties.AutomationId="btnSearch" Width="94" Command="ApplicationCommands.Find">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBlock Text="{DynamicResource BtnSearch}"/>
                 </StackPanel>
             </Button>
-            <TextBox DockPanel.Dock="Right" x:Name="txtSearch" AutomationProperties.AutomationId="txtSearch" VerticalContentAlignment="Center" ToolTip="{DynamicResource BtnSearch}" Width="180" Margin="0,0,6,0"/>
+            <TextBox DockPanel.Dock="Right" x:Name="txtSearch" AutomationProperties.AutomationId="txtSearch" VerticalContentAlignment="Center" ToolTip="{DynamicResource BtnSearch}" Width="180" Margin="0,0,6,0">
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Enter" Command="ApplicationCommands.Find"/>
+                </TextBox.InputBindings>
+            </TextBox>
         </DockPanel>
 
         <TabControl x:Name="tabControl" AutomationProperties.AutomationId="tabControl" SelectionChanged="TabControl_SelectionChanged">

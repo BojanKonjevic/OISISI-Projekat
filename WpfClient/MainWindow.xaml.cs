@@ -41,6 +41,7 @@ public partial class MainWindow : Window
 
     private void RefreshGrids()
     {
+        txtSearch.Clear();
         dgVisitors.ItemsSource = _visitorDao.GetAll().Select(v => new VisitorRow
         {
             VisitorId = v.Id,
@@ -110,6 +111,14 @@ public partial class MainWindow : Window
 
     private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (e.Source != tabControl) return;
+        txtSearch.Clear();
+        foreach (TabItem previous in e.RemovedItems)
+        {
+            if (previous.Content is DataGrid grid && grid.ItemsSource != null)
+                grid.Items.Filter = null;
+        }
+
         if (tabControl.SelectedItem == tabVisitors)
         {
             _activeTabKey = "TabVisitors";
@@ -124,20 +133,6 @@ public partial class MainWindow : Window
         }
 
         UpdateStatusTabText();
-    }
-
-    private string ActiveEntityKey() => _activeTabKey switch
-    {
-        "TabAuthors" => "EntityAuthor",
-        "TabBooks" => "EntityBook",
-        _ => "EntityVisitor"
-    };
-
-    private void ShowStub(string entityKey)
-    {
-        string entity = Strings.T(entityKey);
-        string message = string.Format(Strings.T("StubMessage"), entity);
-        MessageBox.Show(this, message, Strings.T("StubTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void BtnAdd_Click(object sender, System.Windows.Input.ExecutedRoutedEventArgs e)
@@ -298,7 +293,23 @@ public partial class MainWindow : Window
             MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
     }
 
-    private void BtnSearch_Click(object sender, RoutedEventArgs e) => ShowStub(ActiveEntityKey());
+    private void BtnSearch_Click(object sender, RoutedEventArgs e)
+    {
+        if (tabControl.SelectedContent is not DataGrid grid) return;
+
+        string query = txtSearch.Text.Trim();
+        grid.Items.Filter = query.Length == 0 ? null : item =>
+        {
+            string text = item switch
+            {
+                VisitorRow v => $"{v.MembershipCardNumber} {v.FirstName} {v.LastName} {v.AddressText} {v.StatusText}",
+                Author a => $"{a.FirstName} {a.LastName} {a.IdCardNumber} {a.DateOfBirth:dd.MM.yyyy} {a.Email}",
+                Book b => $"{b.Isbn} {b.Title} {b.Price} {b.Price:N2} {b.PublicationYear} {b.Genre}",
+                _ => string.Empty
+            };
+            return text.Contains(query, StringComparison.CurrentCultureIgnoreCase);
+        };
+    }
 
     private void MenuSave_Click(object sender, RoutedEventArgs e)
     {
